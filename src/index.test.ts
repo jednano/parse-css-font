@@ -53,6 +53,39 @@ describe('parse-css-font', () => {
 		}).toThrow(/Font stretch already defined\./)
 	})
 
+	const globalKeywords = [
+		'inherit',
+		'initial',
+		'unset',
+		'revert',
+		'revert-layer',
+		'revert-rule',
+	]
+	globalKeywords.forEach(keyword => {
+		it(`applies ${keyword} to every font component`, () => {
+			expect(parse(keyword)).toEqual({
+				family: [keyword],
+				lineHeight: keyword,
+				size: keyword,
+				stretch: keyword,
+				style: keyword,
+				variant: keyword,
+				weight: keyword,
+			})
+		})
+	})
+
+	it('recognizes mixed case and surrounding whitespace', () => {
+		expect(parse('  InHeRiT  ')).toEqual(parse('inherit'))
+	})
+
+	it('leaves quoted family names alone', () => {
+		expect(parse('12px "inherit"')).toMatchObject({
+			family: ['inherit'],
+			size: '12px',
+		})
+	})
+
 	systemFontKeywords.forEach((systemFont: string) => {
 		it(`detects system font keyword: ${systemFont}`, () => {
 			expect(parse(systemFont)).toEqual({ system: systemFont })
