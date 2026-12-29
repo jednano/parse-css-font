@@ -42,6 +42,21 @@ export default function parseCSSFont(value: string) {
 		return { system: value } as ISystemFont
 	}
 
+	const keyword = value.trim().toLowerCase()
+	if (
+		/^(inherit|initial|unset|revert|revert-layer|revert-rule)$/.test(keyword)
+	) {
+		return {
+			family: [keyword],
+			lineHeight: keyword,
+			size: keyword,
+			stretch: keyword,
+			style: keyword,
+			variant: keyword,
+			weight: keyword,
+		} as IFont
+	}
+
 	const font: IFont = {
 		lineHeight: 'normal',
 		stretch: '',
